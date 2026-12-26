@@ -1,12 +1,11 @@
 # Источники фотографий
 
-Основной кадр `public/images/guided-motion.png` и предыдущие варианты `public/images/assessment.png` и `public/images/movement.png` созданы с помощью OpenAI ImageGen для Kineto One. Люди и интерьер вымышлены.
+Основной кадр `public/images/guided-motion.png` создан с помощью OpenAI ImageGen для Kineto One. Люди и интерьер вымышлены.
 
 Остальные фотографии взяты из Unsplash по [Unsplash License](https://unsplash.com/license) (бесплатное использование, включая коммерческое). Это иллюстрации: на них не сотрудники, не пациенты и не помещение Kineto One. Заменить на настоящие фото студии, когда они появятся.
 
 | Файл | Автор | Страница |
 |---|---|---|
-| `public/images/home-shoulder-mobility.jpg` (прежний главный кадр, левая часть обрезана) | Vitaly Gariev | https://unsplash.com/photos/man-assisting-woman-with-barbell-exercise-in-gym-odE0lzBGXvs |
 | `public/images/back-pain.jpg` | Annie Spratt | https://unsplash.com/photos/person-pressing-man-back-kneeling-on-blue-towel-Nt5eeIKH-1s |
 | `public/images/sports-rehab.jpg` | Scott Broome | https://unsplash.com/photos/man-doing-yoga-in-porch-cuOHHP5tx5g |
 | `public/images/post-op.jpg` | Tom Claes | https://unsplash.com/photos/a-person-sitting-on-a-chair-with-a-foot-in-a-cast-gkgLYinrRtM |
