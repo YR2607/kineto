@@ -10,10 +10,9 @@ export const kinesiotherapy: ServiceData = {
   metaDescription:
     "Индивидуальные занятия кинезитерапией в Кишинёве: оценка движения, дозированная нагрузка и постепенное развитие функций тела.",
   category: "Движение и профилактика",
-  heroImage:
-    "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1800&auto=format&fit=crop",
+  heroImage: "/images/kinesiotherapy.jpg",
   heroAlt:
-    "Клиент выполняет индивидуально подобранное упражнение на силу и контроль",
+    "Иллюстративное фото: упражнение с эластичной лентой под присмотром",
   sections: [
     {
       heading: "Что такое кинезитерапия",

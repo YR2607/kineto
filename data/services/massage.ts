@@ -10,9 +10,9 @@ export const massage: ServiceData = {
   metaDescription:
     "Лечебный массаж и работа с мышечным напряжением в Кишинёве. Индивидуальный выбор техник с учётом состояния и целей.",
   category: "Восстановление и расслабление",
-  heroImage:
-    "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=1800&auto=format&fit=crop",
-  heroAlt: "Специалист выполняет массаж мышц спины в спокойной обстановке",
+  heroImage: "/images/massage.jpg",
+  heroAlt:
+    "Иллюстративное фото: руки массируют мышцы верхней части спины",
   sections: [
     {
       heading: "Когда может подойти массаж",

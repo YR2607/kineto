@@ -1,14 +1,15 @@
 "use client";
 
 import type { ButtonHTMLAttributes } from "react";
-import { useContactDialog } from "./ContactDialogProvider";
+import { type ContactIntent, useContactDialog } from "./ContactDialogProvider";
 
 export default function ContactTrigger({
   children,
+  intent,
   type = "button",
   onClick,
   ...props
-}: ButtonHTMLAttributes<HTMLButtonElement>) {
+}: ButtonHTMLAttributes<HTMLButtonElement> & { intent?: ContactIntent }) {
   const { openContactDialog } = useContactDialog();
 
   return (
@@ -17,7 +18,7 @@ export default function ContactTrigger({
       type={type}
       onClick={(event) => {
         onClick?.(event);
-        if (!event.defaultPrevented) openContactDialog(event.currentTarget);
+        if (!event.defaultPrevented) openContactDialog(event.currentTarget, intent);
       }}
     >
       {children}

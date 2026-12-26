@@ -1,3 +1,5 @@
+import type { Locale } from "@/lib/i18n/config";
+import { servicesRo } from "./services-ro";
 import { backPain } from "./services/back-pain";
 import { sportsRehab } from "./services/sports-rehab";
 import { postOp } from "./services/post-op";
@@ -55,12 +57,25 @@ export const servicesData = Object.fromEntries(
   serviceList.map((service) => [service.slug, service]),
 ) as Record<ServiceSlug, ServiceData>;
 
-export function getServiceBySlug(slug: string): ServiceData | undefined {
-  return servicesData[slug as ServiceSlug];
+const localized: Record<Locale, Record<ServiceSlug, ServiceData>> = {
+  ru: servicesData,
+  ro: Object.fromEntries(
+    serviceList.map((service) => [
+      service.slug,
+      { ...service, ...servicesRo[service.slug] },
+    ]),
+  ) as Record<ServiceSlug, ServiceData>,
+};
+
+export function getServiceBySlug(
+  slug: string,
+  locale: Locale = "ru",
+): ServiceData | undefined {
+  return localized[locale][slug as ServiceSlug];
 }
 
-export function getAllServices(): ServiceData[] {
-  return serviceSlugs.map((slug) => servicesData[slug]);
+export function getAllServices(locale: Locale = "ru"): ServiceData[] {
+  return serviceSlugs.map((slug) => localized[locale][slug]);
 }
 
 export function getAllServiceSlugs(): ServiceSlug[] {

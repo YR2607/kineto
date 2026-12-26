@@ -7,10 +7,13 @@ import {
   useRef,
   useState,
 } from "react";
+import type { Locale } from "@/lib/i18n/config";
 import ContactDialog from "./ContactDialog";
 
+export type ContactIntent = "booking" | "pricing" | "question";
+
 interface ContactDialogContextValue {
-  openContactDialog: (trigger: HTMLElement) => void;
+  openContactDialog: (trigger: HTMLElement, intent?: ContactIntent) => void;
   closeContactDialog: () => void;
 }
 
@@ -20,19 +23,21 @@ const ContactDialogContext = createContext<ContactDialogContextValue | null>(
 
 export function ContactDialogProvider({
   children,
+  locale = "ru",
 }: {
   children: React.ReactNode;
+  locale?: Locale;
 }) {
-  const [open, setOpen] = useState(false);
+  const [intent, setIntent] = useState<ContactIntent | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
 
-  const openContactDialog = useCallback((trigger: HTMLElement) => {
+  const openContactDialog = useCallback((trigger: HTMLElement, purpose: ContactIntent = "booking") => {
     triggerRef.current = trigger;
-    setOpen(true);
+    setIntent(purpose);
   }, []);
 
   const closeContactDialog = useCallback(() => {
-    setOpen(false);
+    setIntent(null);
     requestAnimationFrame(() => triggerRef.current?.focus());
   }, []);
 
@@ -41,7 +46,7 @@ export function ContactDialogProvider({
       value={{ openContactDialog, closeContactDialog }}
     >
       {children}
-      {open ? <ContactDialog onClose={closeContactDialog} /> : null}
+      {intent ? <ContactDialog intent={intent} locale={locale} onClose={closeContactDialog} /> : null}
     </ContactDialogContext.Provider>
   );
 }

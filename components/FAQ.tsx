@@ -1,96 +1,50 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useState } from "react";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
-const faqs = [
-  {
-    q: "Можно ли заниматься после операции?",
-    a: "Да, физическая реабилитация часто является важной частью восстановления после операций. Сроки и программа зависят от вида операции и этапа восстановления. Перед началом важно согласовать план с вашим врачом.",
-  },
-  {
-    q: "Можно ли заниматься после травмы?",
-    a: "Да. Программа подбирается с учётом характера травмы, срока и текущего состояния. Нагрузка увеличивается постепенно, чтобы избежать повторных повреждений.",
-  },
-  {
-    q: "Когда можно возвращаться к спорту?",
-    a: "Возвращение к спорту должно быть постепенным. Важно восстановить не только движение, но и силу, координацию, стабильность и способность переносить необходимые нагрузки. Сроки индивидуальны.",
-  },
-  {
-    q: "Сколько занятий обычно требуется?",
-    a: "Количество занятий индивидуально. Оно зависит от проблемы, целей, состояния человека и динамики восстановления. Ориентировочный план обсуждается после первичной оценки.",
-  },
-  {
-    q: "Нужно ли направление врача?",
-    a: "Не всегда. Но если у вас есть медицинские документы, результаты обследований или рекомендации врача, обязательно сообщите о них. В некоторых случаях мы порекомендуем сначала проконсультироваться с врачом.",
-  },
-  {
-    q: "Что взять с собой на первое занятие?",
-    a: "Удобную одежду, в которой вы можете свободно двигаться. Если есть медицинские документы, результаты обследований или выписки, возьмите их с собой.",
-  },
-  {
-    q: "Подходит ли реабилитация, если причина боли ещё не установлена?",
-    a: "Если причина боли неясна, сначала мы рекомендуем обратиться к врачу для диагностики. После этого реабилитация будет более точной и безопасной. Мы не ставим диагнозы и не заменяем медицинское обследование.",
-  },
-  {
-    q: "Как проходит первичная оценка?",
-    a: "На первой встрече специалист уточняет историю симптомов, оценивает доступный объём движения, силу и реакцию на нагрузку, обсуждает ваши цели. На основе этого составляется индивидуальный план.",
-  },
-];
-
-export default function FAQ() {
+export default function FAQ({ locale = "ru" }: { locale?: Locale }) {
+  const t = getDictionary(locale);
   const [openIdx, setOpenIdx] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="bg-white-sheet py-20 md:py-32">
-      <div className="mx-auto max-w-[1200px] px-6 md:px-16">
-        <h2 className="text-3xl font-semibold leading-tight tracking-tight text-forest-ink md:text-5xl">
-          Часто задаваемые вопросы
-        </h2>
-        <div className="mt-12 flex flex-col gap-3 md:gap-4">
-          {faqs.map((faq, idx) => {
-            const isOpen = openIdx === idx;
-            const buttonId = `faq-question-${idx}`;
-            const panelId = `faq-answer-${idx}`;
+    <div>
+      <h2 className="text-title">{t.faq.title}</h2>
+      <div className="mt-6 border-t border-line">
+        {t.faq.items.map((faq, idx) => {
+          const isOpen = openIdx === idx;
+          const buttonId = `faq-question-${idx}`;
+          const panelId = `faq-answer-${idx}`;
 
-            return (
-              <article
-                key={faq.q}
-                className={`faq-item ${isOpen ? "faq-item--open" : ""}`}
-              >
-                <h3>
-                  <button
-                    id={buttonId}
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpenIdx(isOpen ? null : idx)}
-                    className="faq-item__trigger"
-                  >
-                    <span>{faq.q}</span>
-                    <ChevronDown
-                      aria-hidden="true"
-                      size={20}
-                      strokeWidth={1.75}
-                      className="faq-item__icon"
-                    />
-                  </button>
-                </h3>
-                {isOpen ? (
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={buttonId}
-                    className="faq-item__panel"
-                  >
-                    <p>{faq.a}</p>
-                  </div>
-                ) : null}
-              </article>
-            );
-          })}
-        </div>
+          return (
+            <article key={faq.q} className="border-b border-line">
+              <h3>
+                <button
+                  id={buttonId}
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={isOpen ? panelId : undefined}
+                  onClick={() => setOpenIdx(isOpen ? null : idx)}
+                  className="flex min-h-16 w-full items-center justify-between gap-4 py-4 text-left font-medium md:text-lg"
+                >
+                  <span>{faq.q}</span>
+                  <Plus
+                    aria-hidden="true"
+                    size={22}
+                    className={`shrink-0 text-accent transition-transform duration-150 ${isOpen ? "rotate-45" : ""}`}
+                  />
+                </button>
+              </h3>
+              {isOpen ? (
+                <div id={panelId} role="region" aria-labelledby={buttonId}>
+                  <p className="max-w-[65ch] pb-6 text-muted">{faq.a}</p>
+                </div>
+              ) : null}
+            </article>
+          );
+        })}
       </div>
-    </section>
+    </div>
   );
 }

@@ -1,9 +1,5 @@
 export const siteConfig = {
   name: "Kineto One",
-  description:
-    "Студия физической реабилитации в Кишинёве. Восстановление после травм, операций и боли: спина, суставы, спортивные травмы, неврореабилитация. Индивидуальный план и контроль прогресса.",
-  locale: "ru_MD",
-  language: "ru",
   phoneDisplay: "0697 15 536",
   phoneInternational: "+37369715536",
   address: {
@@ -11,6 +7,8 @@ export const siteConfig = {
     city: "Chișinău",
     country: "MD",
   },
+  routeUrl:
+    "https://www.google.com/maps/dir/?api=1&destination=str.+I.+Creang%C4%83+1%2F2%2C+Chi%C8%99in%C4%83u",
   channels: {
     telegram: "https://t.me/+37369715536",
     whatsapp: "https://wa.me/37369715536",
