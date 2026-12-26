@@ -6,15 +6,21 @@ export default function ServiceArticle({
   sections: ServiceSection[];
 }) {
   return (
-    <div className="service-article">
-      {sections.map((section) => (
-        <section key={section.heading}>
-          <h2>{section.heading}</h2>
+    <div>
+      {sections.map((section, index) => (
+        <section
+          key={section.heading}
+          id={`section-${index + 1}`}
+          className="border-b border-line py-9 first:pt-0"
+        >
+          <h2 className="text-heading tracking-tight">{section.heading}</h2>
           {section.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraph} className="mt-4 max-w-[65ch] text-[1.0625rem]">
+              {paragraph}
+            </p>
           ))}
           {section.items ? (
-            <ul>
+            <ul className="mt-6 max-w-[65ch] list-disc space-y-3 pl-5 text-[1.0625rem] marker:text-accent">
               {section.items.map((item) => (
                 <li key={item}>{item}</li>
               ))}

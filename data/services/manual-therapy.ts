@@ -10,10 +10,9 @@ export const manualTherapy: ServiceData = {
   metaDescription:
     "Мягкие мануальные техники в Кишинёве для работы с подвижностью суставов и комфортом движения в индивидуальной программе.",
   category: "Боль и ограничения",
-  heroImage:
-    "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1800&auto=format&fit=crop",
+  heroImage: "/images/manual-therapy.jpg",
   heroAlt:
-    "Специалист оценивает движение плечевого сустава перед ручной техникой",
+    "Иллюстративное фото: ладонь лежит на спине во время работы с мягкими тканями",
   sections: [
     {
       heading: "Роль мануальных техник",

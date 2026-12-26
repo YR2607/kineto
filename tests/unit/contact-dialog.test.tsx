@@ -30,6 +30,22 @@ describe("contact dialog", () => {
     );
   });
 
+  it("copies only the price enquiry when the visitor asks about cost", async () => {
+    const user = userEvent.setup();
+    render(
+      <ContactDialogProvider>
+        <ContactTrigger intent="pricing">Узнать цену</ContactTrigger>
+      </ContactDialogProvider>,
+    );
+    await user.click(screen.getByRole("button", { name: "Узнать цену" }));
+    expect(screen.getByRole("dialog", { name: "Уточнить стоимость" })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Скопировать текст" }));
+    expect(await navigator.clipboard.readText()).toBe(
+      "Здравствуйте! Подскажите, сколько стоит первичная оценка и что в неё входит?",
+    );
+    expect(screen.getByText("Текст скопирован")).toBeVisible();
+  });
+
   it("closes with cancel and restores trigger focus", async () => {
     const user = userEvent.setup();
     render(<Subject />);
