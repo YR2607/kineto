@@ -22,6 +22,9 @@ export function buildRootMetadata(locale: Locale = "ru"): Metadata {
     ...(siteUrl ? { metadataBase: siteUrl } : {}),
     title: { default: meta.title, template: `%s | ${siteConfig.name}` },
     description: meta.description,
+    verification: process.env.GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+      : undefined,
     applicationName: siteConfig.name,
     robots: {
       index: true,

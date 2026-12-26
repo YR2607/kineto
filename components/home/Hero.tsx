@@ -17,7 +17,7 @@ export default function Hero({ locale }: { locale: Locale }) {
           fill
           loading="eager"
           fetchPriority="high"
-          sizes="100vw"
+          sizes="(min-width: 48rem) min(85vw, 89rem), 100vw"
           className="object-cover object-right-top"
         />
       </figure>

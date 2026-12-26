@@ -18,7 +18,7 @@ export const servicesRo: Record<ServiceSlug, ServiceText> = {
     shortTitle: "Spate și gât",
     subtitle:
       "Evaluarea mișcării și un program individual pentru reducerea treptată a limitărilor și revenirea la activitățile obișnuite.",
-    metaTitle: "Reabilitare pentru dureri de spate | Kineto One",
+    metaTitle: "Reabilitare pentru dureri de spate în Chișinău | Kineto One",
     metaDescription:
       "Reabilitare fizică pentru dureri și rigiditate la spate și gât în Chișinău. Evaluarea stării și program individual de exerciții.",
     category: "Durere și limitări",
@@ -95,7 +95,7 @@ export const servicesRo: Record<ServiceSlug, ServiceText> = {
     shortTitle: "După operații",
     subtitle:
       "Efort fizic dozat, ținând cont de etapa de vindecare, de recomandările medicului și de activitățile dumneavoastră zilnice.",
-    metaTitle: "Reabilitare după operații | Kineto One",
+    metaTitle: "Reabilitare după operații în Chișinău | Kineto One",
     metaDescription:
       "Reabilitare fizică după operații ortopedice în Chișinău. Recuperarea treptată a mișcării, forței și activităților zilnice.",
     category: "După tratament",

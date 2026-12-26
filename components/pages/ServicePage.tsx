@@ -7,7 +7,7 @@ import Navbar from "@/components/Navbar";
 import RelatedServices from "@/components/RelatedServices";
 import ServiceArticle from "@/components/ServiceArticle";
 import ContactTrigger from "@/components/contact/ContactTrigger";
-import { getSiteUrl, siteConfig } from "@/config/site";
+import { getSiteUrl, siteConfig, studioId } from "@/config/site";
 import type { ServiceData } from "@/data/services";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 
@@ -30,7 +30,9 @@ export default function ServicePage({
     name: service.title,
     description: service.metaDescription,
     ...(serviceUrl ? { url: serviceUrl } : {}),
-    provider: { "@type": "Organization", name: siteConfig.name },
+    provider: siteUrl
+      ? { "@id": studioId(siteUrl) }
+      : { "@type": "MedicalBusiness", name: siteConfig.name },
     areaServed: { "@type": "City", name: t.meta.areaServed },
   };
   const breadcrumbSchema = {
@@ -110,7 +112,7 @@ export default function ServicePage({
               fill
               loading="eager"
               fetchPriority="high"
-              sizes="(max-width: 1023px) 100vw, 45vw"
+              sizes="(min-width: 64rem) min(45vw, 35rem), (min-width: 48rem) calc(100vw - 4rem), calc(100vw - 2.5rem)"
               className="object-cover saturate-[.8]"
             />
           </div>

@@ -27,3 +27,7 @@ export function getSiteUrl(): URL | null {
   const url = new URL(value);
   return new URL(url.origin);
 }
+
+export function studioId(origin: URL) {
+  return new URL("/#studio", origin).href;
+}

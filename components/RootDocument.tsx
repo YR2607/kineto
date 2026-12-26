@@ -2,7 +2,7 @@ import { Golos_Text } from "next/font/google";
 import JsonLd from "@/components/JsonLd";
 import MobileActionBar from "@/components/MobileActionBar";
 import { ContactDialogProvider } from "@/components/contact/ContactDialogProvider";
-import { getSiteUrl, siteConfig } from "@/config/site";
+import { getSiteUrl, siteConfig, studioId } from "@/config/site";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import "@/app/globals.css";
 
@@ -38,7 +38,10 @@ export default function RootDocument({
               "@type": "MedicalBusiness",
               name: siteConfig.name,
               description: t.meta.description,
-              ...(siteUrl ? { url: siteUrl.toString() } : {}),
+              ...(siteUrl
+                ? { "@id": studioId(siteUrl), url: siteUrl.href }
+                : {}),
+              areaServed: { "@type": "City", name: siteConfig.address.city },
               telephone: siteConfig.phoneInternational,
               address: {
                 "@type": "PostalAddress",

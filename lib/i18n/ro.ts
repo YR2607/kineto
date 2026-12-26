@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import type { Dictionary } from "./ru";
 
 export const ro: Dictionary = {
@@ -5,7 +6,7 @@ export const ro: Dictionary = {
     ogLocale: "ro_MD",
     title: "Kineto One | Reabilitare fizică în Chișinău",
     description:
-      "Studio de reabilitare fizică în Chișinău. Recuperare după traumatisme, operații și dureri: spate, articulații, traumatisme sportive, neuroreabilitare. Plan individual și urmărirea progresului.",
+      `Reabilitare fizică în Chișinău pentru dureri de spate și de articulații, după traumatisme sau operații. Programări la Kineto One la ${siteConfig.phoneDisplay}.`,
     notFoundTitle: "Pagina nu a fost găsită",
     areaServed: "Chișinău",
   },
